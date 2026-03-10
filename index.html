@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poppy Typer - Atelier de mots</title>
+    <meta
+      name="description"
+      content="Entrainement joyeux au clavier pour enfants avec couleurs consonnes, voyelles et digrammes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage" aria-live="polite">
+      <section class="card">
+        <p class="kicker">Atelier clavier</p>
+        <h1>Poppy Typer</h1>
+        <p class="subtitle">Tape le mot en bas. Quand il est juste, le suivant arrive tout seul.</p>
+
+        <div class="word-panels">
+          <article class="word-panel">
+            <h2>Mot</h2>
+            <p id="word-normal" class="word-line" aria-label="Mot en minuscules"></p>
+          </article>
+          <article class="word-panel">
+            <h2>MAJUSCULES</h2>
+            <p id="word-upper" class="word-line" aria-label="Mot en majuscules"></p>
+          </article>
+        </div>
+
+        <section class="difficulty" aria-label="Niveau de difficulte">
+          <p class="difficulty-label">Difficulte : <strong id="difficulty-value">3-4 lettres</strong></p>
+          <div class="difficulty-controls">
+            <button id="difficulty-down" class="difficulty-btn" type="button" aria-label="Mots plus courts">-</button>
+            <input
+              id="difficulty-range"
+              class="difficulty-range"
+              type="range"
+              min="4"
+              max="7"
+              step="1"
+              value="4"
+              aria-label="Longueur maximale des mots"
+            />
+            <button id="difficulty-up" class="difficulty-btn" type="button" aria-label="Mots plus longs">+</button>
+          </div>
+        </section>
+
+        <label for="typing-input" class="input-label">J'ecris :</label>
+        <input
+          id="typing-input"
+          class="typing-input"
+          type="text"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          inputmode="text"
+          aria-describedby="hint status"
+        />
+
+        <p id="hint" class="hint">Consonnes bleues, voyelles rouges, digrammes verts.</p>
+        <p id="status" class="status"></p>
+
+        <button id="next-btn" class="next-btn" type="button">Mot surprise</button>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
